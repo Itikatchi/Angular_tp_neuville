@@ -1,0 +1,19 @@
+<h2>
+  LISTE DES TACHES :
+</h2>
+@for ( task of tasks ; track  task ; let index = $index) {
+  <li>
+    {{task.name}}
+    @if(task.isFinished){
+      <p>TACHE FINI</p>
+    } @else {
+      <p>TODO</p>
+    }
+    <button (click)="isTaskFinish(index)">V</button>
+    <button (click)="deleteTask(index)">X</button>
+
+  </li>
+
+}
+<input [ngModel]="newTask()" (ngModelChange)="newTask.set($event)">
+<button (click)="addTask()">BUTOON</button>
